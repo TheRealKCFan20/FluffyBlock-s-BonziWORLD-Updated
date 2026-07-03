@@ -113,6 +113,10 @@ server.listen(port, function () {
 });
 app.use(express.static(__dirname + '/public'));
 
+app.get('/discord.html', function(req, res) {
+  res.sendFile(__dirname + '/web/www/discord/index.html');
+});
+
 // ========================================================================
 // Banning functions
 // ========================================================================

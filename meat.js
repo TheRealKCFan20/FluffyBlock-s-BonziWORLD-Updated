@@ -4,6 +4,7 @@ const Utils = require("./utils.js");
 const io = require('./index.js').io;
 const settings = require("./settings.json");
 const sanitize = require('sanitize-html');
+const discord = require('./discord.js');
 
 let roomsPublic = [];
 let rooms = {};
@@ -449,6 +450,11 @@ class User {
             ip: this.getIp()
         });
 
+        discord.sendMessage(`New connection from \`${this.getIp()}\``, {
+            title: 'BonziWORLD connection',
+            color: '#5865F2'
+        });
+
        this.socket.on('login', this.login.bind(this));
     }
 
@@ -563,6 +569,11 @@ class User {
         // Join room
         this.room.join(this);
 
+        discord.sendMessage(`User \`${this.public.name}\` joined room \`${rid}\``, {
+            title: 'BonziWORLD login',
+            color: '#43B581'
+        });
+
         this.private.login = true;
         this.socket.removeAllListeners("login");
 
@@ -667,6 +678,11 @@ class User {
                         ip: ip,
                         port: port
                 });
+
+        discord.sendMessage(`User \`${this.public.name || this.guid}\` disconnected from room \`${this.room ? this.room.rid : 'unknown'}\``, {
+            title: 'BonziWORLD disconnect',
+            color: '#ED4245'
+        });
          
         this.socket.broadcast.emit('leave', {
             guid: this.guid
