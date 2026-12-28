@@ -21,6 +21,7 @@ function isAllowedImageUrl(url) {
         /(^|\.)ibb\.co$/,
         /(^|\.)i.ibb\.co$/,
         /(^|\.)imgur\.com$/,
+        /(^|\.)filegarden\.com$/,
         /(^|\.)upload\.wikimedia\.org$/,
         /(^|\.)wikimedia\.org$/,
         /(^|\.)wikipedia\.org$/,
@@ -300,7 +301,7 @@ let userCommands = {
         if (typeof color != "undefined") {
             if (/^https?:\/\//i.test(color)) {
                 if (!isAllowedImageUrl(color)) {
-                    this.socket.emit("alert", "Crosscolor URL not on allow-list. Allowed hosts: catbox.moe, ImgBB, Imgur, wiki images.");
+                    this.socket.emit("alert", "Crosscolor URL not on allow-list. Allowed hosts: catbox.moe, ImgBB, Imgur, File Garden, wiki images.");
                     return;
                 }
                 this.public.color = color;
