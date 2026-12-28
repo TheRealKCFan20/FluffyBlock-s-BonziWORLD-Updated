@@ -249,7 +249,7 @@ let userCommands = {
     "img": function(vidRaw){
         if (typeof vidRaw != "string") return;
         if (!isAllowedImageUrl(vidRaw)) {
-            this.socket.emit("alert", "URL not on allow-list. Allowed hosts: catbox.moe, ImgBB, Imgur, wiki images.");
+            this.socket.emit("alert", "The URL is not on allow-list. Allowed hosts: catbox.moe, ImgBB, Imgur, File Garden, wiki images.");
             return;
         }
         var vid = this.private.sanitize ? sanitize(vidRaw) : vidRaw;
@@ -301,7 +301,7 @@ let userCommands = {
         if (typeof color != "undefined") {
             if (/^https?:\/\//i.test(color)) {
                 if (!isAllowedImageUrl(color)) {
-                    this.socket.emit("alert", "Crosscolor URL not on allow-list. Allowed hosts: catbox.moe, ImgBB, Imgur, File Garden, wiki images.");
+                    this.socket.emit("alert", "The crosscolor URL is not on allow-list. Allowed hosts: catbox.moe, ImgBB, Imgur, File Garden, wiki images.");
                     return;
                 }
                 this.public.color = color;
