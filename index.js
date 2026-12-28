@@ -55,6 +55,7 @@ function isAllowedImageUrl(url) {
         /(^|\.)ibb\.co$/,
         /(^|\.)i\.ibb\.co$/,
         /(^|\.)imgur\.com$/,
+        /(^|\.)filegarden\.com$/,
         /(^|\.)upload\.wikimedia\.org$/,
         /(^|\.)wikimedia\.org$/,
         /(^|\.)wikipedia\.org$/,
@@ -101,12 +102,14 @@ const log = Log.log;
 // Load ban list
 const Ban = require('./ban.js');
 Ban.init();
+var therandomones = 
+["Time to meme!", "It\'s time for the memes!", "Leading the industry in gorilla-based chat clients."]
 
 // Start actually listening
 server.listen(port, function () {
         console.log(
-                "\n",
-                "Server domain: localhost\n",
+                " Welcome to Blockschat Revived!\n",
+                "" + therandomones[Math.floor(Math.random()*therandomones.length)] + "\n",
                 "------------------------\n",
                 "Server listening on port: " + port
         );
